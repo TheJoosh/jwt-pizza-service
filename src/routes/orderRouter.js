@@ -41,6 +41,14 @@ orderRouter.docs = [
   },
 ];
 
+// check for chaos
+orderRouter.use((req, res, next) => {
+  if (enableChaos && Math.random() < 0.5) {
+    throw new StatusCodeError('Chaos monkey', 500);
+  }
+  next();
+});
+
 // getMenu
 orderRouter.get(
   '/menu',
@@ -94,6 +102,7 @@ orderRouter.post(
   })
 );
 
+// chaos
 let enableChaos = false;
 orderRouter.put(
   '/chaos/:state',
@@ -106,12 +115,5 @@ orderRouter.put(
     res.json({ chaos: enableChaos });
   })
 );
-
-orderRouter.use((req, res, next) => {
-  if (enableChaos && Math.random() < 0.5) {
-    throw new StatusCodeError('Chaos monkey', 500);
-  }
-  next();
-});
 
 module.exports = orderRouter;

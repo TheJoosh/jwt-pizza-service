@@ -81,37 +81,37 @@ while true; do
       --header "Authorization: Bearer $token" \
       --data '{"franchiseId":1,"storeId":1,"items":[{"menuId":1,"description":"Veggie","price":0.05}]}')
     echo "Bought a pizza... $result"
-    sleep 20
+    sleep 2
     echo "Logging out diner... $(logout "$token")"
   else
     echo "Skipping diner order because login failed"
   fi
-  sleep 30
+  sleep 2
 done &
 pid4=$!
 
-while true; do
-  token=$(login "h@jwt.com" "diner")
-  echo "Login hungry diner... $([ -n "$token" ] && echo true || echo false)"
-  if [ -n "$token" ]; then
-    item='{"menuId":1,"description":"Veggie","price":0.05}'
-    items="$item"
-    for ((i = 0; i < 21; i++)); do
-      items+=",$item"
-    done
-    result=$(request_status \
-      --request POST "$host/api/order" \
-      --header 'Content-Type: application/json' \
-      --header "Authorization: Bearer $token" \
-      --data "{\"franchiseId\":1,\"storeId\":1,\"items\":[$items]}")
-    echo "Bought too many pizzas... $result"
-    sleep 5
-    echo "Logging out hungry diner... $(logout "$token")"
-  else
-    echo "Skipping failed order because login failed"
-  fi
-  sleep 295
-done &
-pid5=$!
+# while true; do
+#   token=$(login "h@jwt.com" "diner")
+#   echo "Login hungry diner... $([ -n "$token" ] && echo true || echo false)"
+#   if [ -n "$token" ]; then
+#     item='{"menuId":1,"description":"Veggie","price":0.05}'
+#     items="$item"
+#     for ((i = 0; i < 21; i++)); do
+#       items+=",$item"
+#     done
+#     result=$(request_status \
+#       --request POST "$host/api/order" \
+#       --header 'Content-Type: application/json' \
+#       --header "Authorization: Bearer $token" \
+#       --data "{\"franchiseId\":1,\"storeId\":1,\"items\":[$items]}")
+#     echo "Bought too many pizzas... $result"
+#     sleep 5
+#     echo "Logging out hungry diner... $(logout "$token")"
+#   else
+#     echo "Skipping failed order because login failed"
+#   fi
+#   sleep 295
+# done &
+# pid5=$!
 
 wait "$pid1" "$pid2" "$pid3" "$pid4" "$pid5"
